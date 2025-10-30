@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier da Nosta - Confeitaria Artesanal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Reset e Variáveis */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e91e63;
+            --primary-dark: #c2185b;
+            --secondary: #ff4081;
+            --accent: #ff9800;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333;
+            --gray: #95a5a6;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .logo-text span {
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons .btn {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .hero-buttons .btn:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* Sobre */
+        .sobre {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre-text h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-text p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .sobre-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-text {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .sobre-image {
+            position: relative;
+        }
+
+        .sobre-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Produtos - NOVO DESIGN */
+        .produtos {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .categorias {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .categoria-btn {
+            padding: 12px 30px;
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .categoria-btn.active,
+        .categoria-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .categoria-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .categoria-content.active {
+            display: block;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .produto-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .produto-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .produto-info {
+            padding: 1.5rem;
+        }
+
+        .produto-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .produto-desc {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .produto-exemplos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .exemplo-img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .exemplo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .ver-mais-btn {
+            width: 100%;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* Cursos */
+        .cursos {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .curso-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .curso-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .curso-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .curso-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .curso-card p {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .curso-detalhes {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .curso-detalhes li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .curso-detalhes i {
+            color: var(--primary);
+        }
+
+        .curso-preco {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Catering */
+        .catering {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .catering-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .catering-info h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .catering-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .servicos-lista {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .servicos-lista li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .servicos-lista i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .catering-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Contato */
+        .contato {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contato-info {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            width: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .mapa-container {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .mapa-container h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .mapa {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+        }
+
+        /* WhatsApp Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .sobre-content, .catering-content, .contato-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .sobre-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .produto-exemplos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sobre-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cursos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .produto-exemplos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/258847820130?text=Olá! Gostaria de fazer um pedido" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="imagens/perfil/p2.jpeg" alt="Atelier da Nosta" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Atelier da Nosta</h1>
+                        <span>Confeitaria Artesanal</span>
+                    </div>
+                </div>
+
+                <button class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre Mim</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#cursos">Cursos</a></li>
+                    <li><a href="#catering">Catering</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Delícias Feitas com Amor</h1>
+                <p>Bolos artesanais, doces sofisticados e salgados irresistíveis para momentos especiais</p>
+                <div class="hero-buttons">
+                    <a href="#produtos" class="btn">Ver Produtos</a>
+                    <a href="#catering" class="btn btn-outline">Serviço de Catering</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <h2>Paixão por Confeitaria</h2>
+                    <p>Olá! Sou a Nosta, uma apaixonada por confeitaria com mais de 5 anos de experiência criando delícias que encantam paladares e aquecem corações.</p>
+                    <p>Minha jornada começou na cozinha da minha avó, onde aprendi que os melhores ingredientes são o amor e a dedicação. Cada bolo, cada doce que preparo carrega um pedacinho dessa história e muito carinho.</p>
+                    <p>Especializada em bolos personalizados, doces finos e salgados artesanais, meu objetivo é transformar seus momentos especiais em memórias inesquecíveis através da gastronomia.</p>
+                    
+                    <div class="sobre-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-text">Clientes Satisfeitos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-text">Anos de Experiência</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">1000+</span>
+                            <span class="stat-text">Bolos Entregues</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sobre-image">
+                    <img src="imagens/perfil/p2.jpeg" alt="Nosta - Confeiteira">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos - NOVO DESIGN -->
+    <section id="produtos" class="produtos">
+        <div class="container">
+            <h2 class="section-title">Nossos Produtos</h2>
+            
+            <div class="categorias">
+                <button class="categoria-btn active" data-categoria="bolos">Bolos</button>
+                <button class="categoria-btn" data-categoria="doces">Doces</button>
+                <button class="categoria-btn" data-categoria="salgados">Salgados</button>
+                <button class="categoria-btn" data-categoria="refeicoes">Refeições</button>
+            </div>
+
+            <!-- Bolos -->
+            <div class="categoria-content active" id="categoria-bolos">
+                <div class="galeria-grid">
+                    <div class="produto-card">
+                        <img src="imagens/bolos/c4.jpeg" alt="Bolos Caseiros" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Bolos Caseiros</h3>
+                            <p class="produto-desc">Deliciosos bolos caseiros com receitas tradicionais da família, perfeitos para o café da tarde.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/bolos/c1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/bolos/c2.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/bolos/c3.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="produto-card">
+                        <img src="imagens/bolos/i9.jpeg" alt="Bolos Infantis" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Bolos Infantis</h3>
+                            <p class="produto-desc">Bolos temáticos coloridos e divertidos para festas infantis, com personagens e temas preferidos.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/bolos/i7.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/bolos/i4.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/bolos/i3.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="produto-card">
+                        <img src="imagens/bolos/f7.jpeg" alt="Bolos Femininos" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Bolos Femininos</h3>
+                            <p class="produto-desc">Elegantes bolos para mulheres, com designs sofisticados e sabores refinados.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/bolos/f4.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/bolos/f12.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/bolos/f11.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="produto-card">
+                        <img src="imagens/bolos/s1.jpeg" alt="Bolos Sacramentos" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Bolos para Sacramentos</h3>
+                            <p class="produto-desc">Bolos especiais para batizados, crismas e outras cerimônias religiosas.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/bolos/s1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/bolos/s2.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/bolos/s4.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ver-mais-btn">
+                    <a href="https://wa.me/258847820130?text=Olá! Gostaria de ver mais fotos dos bolos" class="btn" target="_blank">
+                        <i class="fas fa-images"></i> Ver Mais Bolos no WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Doces -->
+            <div class="categoria-content" id="categoria-doces">
+                <div class="galeria-grid">
+                    <div class="produto-card">
+                        <img src="imagens/doces/cap1.jpeg" alt="Cupcakes" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Cupcakes</h3>
+                            <p class="produto-desc">Deliciosos cupcakes com coberturas criativas e sabores variados.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/doces/cap1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/doces/cap2.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/doces/cap3.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="produto-card">
+                        <img src="imagens/doces/cast1.jpeg" alt="Bolos Castelo" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Bolos Castelo</h3>
+                            <p class="produto-desc">Impressionantes bolos em formato de castelo para festas reais.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/doces/cast1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/doces/cast2.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/doces/fo1.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="produto-card">
+                        <img src="imagens/doces/fo1.jpeg" alt="Folhados" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Folhados Doces</h3>
+                            <p class="produto-desc">Folhados recheados com doces especiais e cremes.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/doces/fo1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/doces/fo2.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/doces/fo3.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="produto-card">
+                        <img src="imagens/doces/p1.jpeg" alt="Pudim" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Pudim</h3>
+                            <p class="produto-desc">Pudim cremoso com calda de caramelo, feito com receita tradicional.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/doces/p1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/doces/cap4.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/doces/fo4.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ver-mais-btn">
+                    <a href="https://wa.me/258847820130?text=Olá! Gostaria de ver mais fotos dos doces" class="btn" target="_blank">
+                        <i class="fas fa-images"></i> Ver Mais Doces no WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Salgados -->
+            <div class="categoria-content" id="categoria-salgados">
+                <div class="galeria-grid">
+                    <div class="produto-card">
+                        <img src="imagens/salgados/a1.jpeg" alt="Hamburguers" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Hamburguers Artesanais</h3>
+                            <p class="produto-desc">Hamburguers suculentos com carne selecionada e ingredientes frescos.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/salgados/a1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/salgados/a2.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/salgados/a3.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="produto-card">
+                        <img src="imagens/salgados/sal1.jpeg" alt="Rissóis" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Rissóis</h3>
+                            <p class="produto-desc">Rissóis crocantes com diversos recheios: camarão, frango, carne.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/salgados/sal1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/salgados/sal4.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/salgados/sal2.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ver-mais-btn">
+                    <a href="https://wa.me/258847820130?text=Olá! Gostaria de ver mais fotos dos salgados" class="btn" target="_blank">
+                        <i class="fas fa-images"></i> Ver Mais Salgados no WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Refeições -->
+            <div class="categoria-content" id="categoria-refeicoes">
+                <div class="galeria-grid">
+                    <div class="produto-card">
+                        <img src="imagens/salgados/r1.jpeg" alt="Refeições" class="produto-image">
+                        <div class="produto-info">
+                            <h3 class="produto-title">Refeições Completas</h3>
+                            <p class="produto-desc">Pratos completos e balanceados para o dia a dia ou ocasiões especiais.</p>
+                            <div class="produto-exemplos">
+                                <img src="imagens/salgados/r1.jpeg" alt="Exemplo 1" class="exemplo-img">
+                                <img src="imagens/salgados/r2.jpeg" alt="Exemplo 2" class="exemplo-img">
+                                <img src="imagens/salgados/r3.jpeg" alt="Exemplo 3" class="exemplo-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ver-mais-btn">
+                    <a href="https://wa.me/258847820130?text=Olá! Gostaria de ver mais fotos das refeições" class="btn" target="_blank">
+                        <i class="fas fa-images"></i> Ver Mais Refeições no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cursos -->
+    <section id="cursos" class="cursos">
+        <div class="container">
+            <h2 class="section-title">Nossos Cursos</h2>
+            <div class="cursos-grid">
+                <div class="curso-card">
+                    <div class="curso-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Curso de Bolos Decorados</h3>
+                    <p>Aprenda técnicas profissionais para criar bolos incríveis e personalizados</p>
+                    <ul class="curso-detalhes">
+                        <li><i class="fas fa-check"></i> Técnicas de cobertura</li>
+                        <li><i class="fas fa-check"></i> Decoracao com pasta americana</li>
+                        <li><i class="fas fa-check"></i> Flores em chantilly</li>
+                        <li><i class="fas fa-check"></i> Bolos temáticos</li>
+                        <li><i class="fas fa-check"></i> Duração: 4 semanas</li>
+                    </ul>
+                    <div class="curso-preco">2.500 MZN</div>
+                    <button class="btn btn-inscrever" data-curso="Bolos Decorados">Inscrever-se</button>
+                </div>
+
+                <div class="curso-card">
+                    <div class="curso-icon">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <h3>Curso de Doces Finos</h3>
+                    <p>Domine a arte dos doces sofisticados e brigadeiros especiais</p>
+                    <ul class="curso-detalhes">
+                        <li><i class="fas fa-check"></i> Brigadeiros gourmet</li>
+                        <li><i class="fas fa-check"></i> Doces em copinhos</li>
+                        <li><i class="fas fa-check"></i> Trufas e bombons</li>
+                        <li><i class="fas fa-check"></i> Embalagens criativas</li>
+                        <li><i class="fas fa-check"></i> Duração: 3 semanas</li>
+                    </ul>
+                    <div class="curso-preco">1.800 MZN</div>
+                    <button class="btn btn-inscrever" data-curso="Doces Finos">Inscrever-se</button>
+                </div>
+
+                <div class="curso-card">
+                    <div class="curso-icon">
+                        <i class="fas fa-pizza-slice"></i>
+                    </div>
+                    <h3>Curso de Salgados Artesanais</h3>
+                    <p>Aprenda a fazer salgados deliciosos para festas e negócios</p>
+                    <ul class="curso-detalhes">
+                        <li><i class="fas fa-check"></i> Massas caseiras</li>
+                        <li><i class="fas fa-check"></i> Recheios variados</li>
+                        <li><i class="fas fa-check"></i> Técnicas de fritura</li>
+                        <li><i class="fas fa-check"></i> Congelamento e conservação</li>
+                        <li><i class="fas fa-check"></i> Duração: 3 semanas</li>
+                    </ul>
+                    <div class="curso-preco">2.000 MZN</div>
+                    <button class="btn btn-inscrever" data-curso="Salgados Artesanais">Inscrever-se</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering -->
+    <section id="catering" class="catering">
+        <div class="container">
+            <h2 class="section-title">Serviço de Catering</h2>
+            <div class="catering-content">
+                <div class="catering-info">
+                    <h2>Transforme seu Evento em uma Experiência Inesquecível</h2>
+                    <p>Oferecemos serviços completos de catering para casamentos, aniversários, eventos corporativos e festas familiares. Cada detalhe é cuidadosamente planejado para superar suas expectativas.</p>
+                    
+                    <ul class="servicos-lista">
+                        <li><i class="fas fa-check"></i> Buffet completo de salgados e doces</li>
+                        <li><i class="fas fa-check"></i> Bolos personalizados para o evento</li>
+                        <li><i class="fas fa-check"></i> Serviço de mesa e decoração</li>
+                        <li><i class="fas fa-check"></i> Opções vegetarianas e veganas</li>
+                        <li><i class="fas fa-check"></i> Atendimento personalizado</li>
+                    </ul>
+
+                    <div style="margin-top: 2rem;">
+                        <button class="btn" id="btn-orcamento">Solicitar Orçamento</button>
+                    </div>
+                </div>
+                <div class="catering-image">
+                    <img src="imagens/salgados/a1.jpeg" alt="Serviço de Catering">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <h2 class="section-title">Contacte-nos</h2>
+            <div class="contato-container">
+                <div class="contato-info">
+                    <div class="info-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>+258 84 782 0130</p>
+                            <a href="https://wa.me/258847820130" class="btn" style="padding: 8px 15px; margin-top: 5px;" target="_blank">Enviar Mensagem</a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>nostaa5@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Localização</h3>
+                            <p>Katembe, Maputo - Moçambique</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/nostabolos" class="social-link" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/nostabolos_atelier" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/message/G7MAVQLJC2NIH1" class="social-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mapa-container">
+                    <h3>Nossa Localização</h3>
+                    <div class="mapa">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3586.731286231202!2d32.600214314822!3d-25.962883783518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee69b5c7c5a85f5%3A0x8e2c0f3e0f3e0f3e!2sKatembe%2C%20Maputo%2C%20Mozambique!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Formulário -->
+    <div class="modal" id="modalForm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Inscrever-se no Curso</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="formInscricao">
+                <div class="form-group">
+                    <label for="modalNome">Nome Completo</label>
+                    <input type="text" id="modalNome" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email</label>
+                    <input type="email" id="modalEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="modalTelefone">Telefone</label>
+                    <input type="tel" id="modalTelefone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="modalCurso">Curso de Interesse</label>
+                    <select id="modalCurso" class="form-control" required>
+                        <option value="">Selecione o curso...</option>
+                        <option value="Bolos Decorados">Curso de Bolos Decorados - 2.500 MZN</option>
+                        <option value="Doces Finos">Curso de Doces Finos - 1.800 MZN</option>
+                        <option value="Salgados Artesanais">Curso de Salgados Artesanais - 2.000 MZN</option>
+                        <option value="catering">Orçamento de Catering</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modalMensagem">Mensagem (Opcional)</label>
+                    <textarea id="modalMensagem" class="form-control" placeholder="Alguma dúvida ou informação adicional..."></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Inscrição</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Atelier da Nosta</h3>
+                    <p>Confeitaria artesanal com amor e qualidade em Katembe.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#sobre">Sobre Mim</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Serviços</h3>
+                    <ul>
+                        <li><a href="#produtos">Bolos Personalizados</a></li>
+                        <li><a href="#catering">Serviço de Catering</a></li>
+                        <li><a href="#cursos">Cursos de Confeitaria</a></li>
+                        <li><a href="#produtos">Doces e Salgados</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fab fa-whatsapp"></i> +258 84 782 0130</li>
+                        <li><i class="fas fa-envelope"></i> nostaa5@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Katembe, Maputo</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Atelier da Nosta. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Filtro de categorias de produtos
+        const categoriaBtns = document.querySelectorAll('.categoria-btn');
+        const categoriaContents = document.querySelectorAll('.categoria-content');
+
+        categoriaBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active de todos os botões
+                categoriaBtns.forEach(b => b.classList.remove('active'));
+                // Adiciona active ao botão clicado
+                btn.classList.add('active');
+                
+                // Esconde todos os conteúdos
+                categoriaContents.forEach(content => content.classList.remove('active'));
+                
+                // Mostra apenas o conteúdo da categoria selecionada
+                const categoria = btn.getAttribute('data-categoria');
+                document.getElementById(`categoria-${categoria}`).classList.add('active');
+            });
+        });
+
+        // Modal de formulário
+        const modal = document.getElementById('modalForm');
+        const closeModal = document.querySelector('.close-modal');
+        const btnInscrever = document.querySelectorAll('.btn-inscrever');
+        const btnOrcamento = document.getElementById('btn-orcamento');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalCurso = document.getElementById('modalCurso');
+
+        // Abrir modal para cursos
+        btnInscrever.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const curso = btn.getAttribute('data-curso');
+                modalTitle.textContent = `Inscrever-se no Curso de ${curso}`;
+                modalCurso.value = curso;
+                modal.style.display = 'block';
+            });
+        });
+
+        // Abrir modal para catering
+        btnOrcamento.addEventListener('click', () => {
+            modalTitle.textContent = 'Solicitar Orçamento de Catering';
+            modalCurso.value = 'catering';
+            modal.style.display = 'block';
+        });
+
+        // Fechar modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Fechar modal clicando fora
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Formulário de inscrição
+        document.getElementById('formInscricao').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('modalNome').value;
+            const telefone = document.getElementById('modalTelefone').value;
+            const curso = document.getElementById('modalCurso').value;
+            const mensagem = document.getElementById('modalMensagem').value;
+            
+            let textoWhatsApp = `Olá! Me chamo ${nome}. Gostaria de me inscrever no: ${curso}`;
+            
+            if (mensagem) {
+                textoWhatsApp += `\nMensagem: ${mensagem}`;
+            }
+            
+            textoWhatsApp += `\nTelefone: ${telefone}`;
+            
+            // Redireciona para WhatsApp
+            window.open(`https://wa.me/258847820130?text=${encodeURIComponent(textoWhatsApp)}`, '_blank');
+            
+            // Fecha o modal
+            modal.style.display = 'none';
+            
+            // Limpa o formulário
+            this.reset();
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'var(--white)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
